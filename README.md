@@ -1,4 +1,4 @@
-Classificação de uniformes dos 12 maiores clubes do Brasil com CNN
+# Classificação de uniformes dos 12 maiores clubes do Brasil com CNN
 
 Trabalho da Unidade III — Aprendizado Profundo 2026.2
 Autor: Breno Felipe Pereira da Silva
