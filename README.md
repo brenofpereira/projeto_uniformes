@@ -58,54 +58,21 @@ por todas as imagens de treino (arquivo `treinar.py`).
 Estes resultados são do treino com as 408 imagens: treino em 2010–2018, validação em 2019–2022 e teste em 2023–2026
 (96 uniformes de teste, 8 por clube). Cada rede treinou por 50 épocas. Acertar ao acaso entre 12 clubes daria cerca de 8% de acurácia.
 
-**Resumo:** TODO
-
 ### 3.1 Quantos uniformes cada rede acertou
 
-A **acurácia** é a porcentagem de acertos. No teste, são 96 uniformes de 2023 a 2026 que a rede nunca tinha visto.
-
-| Rede | Parâmetros | Acurácia no treino | Acurácia na validação | Acurácia no teste |
-|---|---|---|---|---|
-| CNN simples | TODO | TODO | TODO | TODO |
-| CNN maior | TODO | TODO | TODO | TODO |
-
-TODO: comparar as duas redes.
-
-**Comparação com o primeiro experimento.** Antes de ampliar o dataset, fiz um primeiro experimento com 192 imagens (2019 a 2026),
-treinando em 2019–2022 e testando em 2025–2026 (48 uniformes). As acurácias no teste foram de 52% na CNN simples e de 58% na CNN maior,
-e o Botafogo não foi reconhecido em nenhum uniforme de teste. TODO: dizer se aumentar o dataset ajudou. Os conjuntos de teste
-são diferentes (2025–2026 contra 2023–2026), então a comparação é apenas aproximada.
 
 ### 3.2 O que aconteceu durante o treino
 
-Os gráficos mostram, de um lado, a **perda** (o tamanho do erro, que quanto menor melhor) e, do outro, a **acurácia**
-(a porcentagem de acertos), tanto nas imagens de treino quanto nas de validação.
-
-TODO: descrever as curvas (se a acurácia de treino chega a 100%, se a perda de validação sobe, em qual época a rede para de melhorar).
 
 **CNN simples**
 
-![Curvas da CNN simples](resultados/curvas_cnn_simples.png)
-
 **CNN maior**
-
-![Curvas da CNN maior](resultados/curvas_cnn_maior.png)
 
 ### 3.3 Onde a rede errou: a matriz de confusão
 
-A matriz de confusão mostra, para cada clube, o que a rede respondeu. Cada linha é o clube verdadeiro e cada
-coluna é o clube que a rede escolheu. Os números na diagonal são acertos, e o resto são erros. Como cada clube tem
-8 uniformes no teste, o máximo em cada linha é 8.
-
 **CNN simples**
 
-![Matriz de confusão da CNN simples](resultados/confusao_cnn_simples.png)
-
 **CNN maior**
-
-![Matriz de confusão da CNN maior](resultados/confusao_cnn_maior.png)
-
-TODO: dizer quais clubes mais acertaram, quais foram mais confundidos e entre quais clubes (principalmente Botafogo e Corinthians).
 
 ### 3.4 Resultado por clube
 
