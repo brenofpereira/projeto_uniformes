@@ -64,15 +64,8 @@ Estes resultados são do treino com as 408 imagens: treino em 2010–2018, valid
 ### 3.2 O que aconteceu durante o treino
 
 
-**CNN simples**
-
-**CNN maior**
-
 ### 3.3 Onde a rede errou: a matriz de confusão
 
-**CNN simples**
-
-**CNN maior**
 
 ### 3.4 Resultado por clube
 
