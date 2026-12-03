@@ -1,4 +1,4 @@
-# Qual é o clube? Classificação de uniformes dos 12 maiores clubes do Brasil com CNN
+Classificação de uniformes dos 12 maiores clubes do Brasil com CNN
 
 Trabalho da Unidade III — Aprendizado Profundo 2026.2
 Autor: Breno Felipe Pereira da Silva
@@ -81,10 +81,7 @@ Instale as bibliotecas (uma vez só):
 py -m pip install -r requirements.txt
 ```
 
-1. Coloque as imagens em `dados_brutos/<clube>/` com o nome `<temporada>_<tipo>.png`, por exemplo
-   `dados_brutos/flamengo/2025_principal.png` e `dados_brutos/flamengo/2025_reserva.png`.
-   Se as imagens foram baixadas com nomes como `flamengo-2023-principal.avif`, coloque todas na pasta `baixadas/` e rode
-   `py converter.py`. Ele converte para PNG e coloca cada imagem na pasta e com o nome certos.
+1. Rode `py converter.py`. Ele converte para PNG e coloca cada imagem na pasta e com o nome certos.
 2. Treine e avalie as duas redes: `py treinar.py`. O terminal mostra no começo se faltou algum uniforme (o esperado é 408 de 408).
    Os gráficos e relatórios ficam na pasta `resultados/`.
 3. Teste com uma imagem (usa a CNN maior treinada pelo `treinar.py`): `py prever.py dados_brutos/flamengo/2025_principal.png`.
