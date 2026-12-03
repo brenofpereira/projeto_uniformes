@@ -1,7 +1,7 @@
 # Qual é o clube? Classificação de uniformes dos 12 maiores clubes do Brasil com CNN
 
 Trabalho da Unidade III — Aprendizado Profundo 2026.2
-Autor: _(Breno Felipe Pereira da Silva)_
+Autor: Breno Felipe Pereira da Silva
 
 ---
 
