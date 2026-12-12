@@ -234,7 +234,6 @@ Image("resultados/confusao_cnn_maior_256_adaptive_4x4.png")
 | `treinar.py` | Treina, avalia e gera os gráficos e a matriz de confusão. |
 | `prever.py` | Diz de qual clube é uma imagem. |
 | `converter.py` | Converte e renomeia as imagens baixadas. |
-| `gerar_dados_falsos.py` | Cria imagens falsas só para testar o código. |
 | `fontes.csv` | Registra de onde veio cada uniforme. |
 
 ## 7. Referências
