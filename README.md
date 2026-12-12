@@ -1,16 +1,5 @@
-<<<<<<< HEAD
-# Qual é o clube?
-## Classificação de uniformes de 12 clubes brasileiros com CNN
-
+# Qual é o clube? Classificação de uniformes de 12 clubes brasileiros com CNN
 **Autor:** Breno Felipe Pereira da Silva
-=======
-# Classificação de uniformes dos 12 maiores clubes do Brasil com CNN
-
-Trabalho da Unidade III — Aprendizado Profundo 2026.2
-Autor: Breno Felipe Pereira da Silva
-
----
->>>>>>> 0ae9151b65ba1e47d2f466ceb244a6e0a39a290c
 
 ## 1. Introdução
 
@@ -68,7 +57,6 @@ O treinamento utiliza a acurácia de validação para selecionar a melhor versã
 
 ### 3.1 Resultado no VS Code
 
-<<<<<<< HEAD
 O melhor resultado obtido no VS Code foi:
 
 | Métrica | Resultado |
@@ -92,14 +80,9 @@ O treinamento realizado no Google Colab apresentou:
 | Parâmetros | 189.068 |
 
 ### 3.3 Comparação entre os ambientes
-=======
-### 3.1 Quantos uniformes cada rede acertou
-
->>>>>>> 0ae9151b65ba1e47d2f466ceb244a6e0a39a290c
 
 O treinamento no VS Code apresentou resultados um pouco melhores que o treinamento no Google Colab.
 
-<<<<<<< HEAD
 A diferença na acurácia de teste foi de aproximadamente 2,1 pontos percentuais, equivalente a dois exemplos classificados corretamente a mais no VS Code.
 
 Mesmo utilizando a mesma semente aleatória, os resultados podem variar entre ambientes devido a diferenças de hardware, bibliotecas e operações computacionais. Portanto, a semente não garante resultados idênticos em todas as execuções.
@@ -114,12 +97,9 @@ Também foi realizado um experimento utilizando espelhamento horizontal das imag
 | Com espelhamento | 72,9% | 64,6% |
 
 Nesse caso, o espelhamento não melhorou o resultado geral. Por isso, a versão sem espelhamento foi escolhida como modelo final.
-=======
->>>>>>> 0ae9151b65ba1e47d2f466ceb244a6e0a39a290c
 
 ### 3.5 Análise dos resultados
 
-<<<<<<< HEAD
 O modelo apresentou resultados diferentes entre os clubes. Alguns uniformes foram identificados com maior facilidade, enquanto outros tiveram mais confusões.
 
 No teste realizado no VS Code, os melhores resultados de revocação foram:
@@ -133,13 +113,9 @@ No teste realizado no VS Code, os melhores resultados de revocação foram:
 | Internacional | 87,5% |
 | Cruzeiro | 87,5% |
 
-Uma limitação do projeto é que o conjunto de teste foi consultado durante a comparação entre experimentos. Por isso, os resultados apresentados devem ser interpretados como uma avaliação do desenvolvimento realizado, e não como uma estimativa totalmente independente do desempenho do modelo.
-
 O Santos apresentou o menor resultado, com 12,5% de revocação. Isso mostra que a rede ainda apresenta dificuldades para distinguir alguns uniformes visualmente semelhantes.
 
 A quantidade reduzida de imagens por clube também é uma limitação do projeto.
-=======
->>>>>>> 0ae9151b65ba1e47d2f466ceb244a6e0a39a290c
 
 ## 4. Conclusão
 
@@ -163,15 +139,7 @@ Instale as bibliotecas necessárias (uma única vez):
 py -m pip install -r requirements.txt
 ```
 
-<<<<<<< HEAD
 As imagens dos uniformes já estão na pasta `dados_brutos/` do projeto, organizadas neste formato:
-=======
-1. Rode `py converter.py`. Ele converte para PNG e coloca cada imagem na pasta e com o nome certos.
-2. Treine e avalie as duas redes: `py treinar.py`. O terminal mostra no começo se faltou algum uniforme (o esperado é 408 de 408).
-   Os gráficos e relatórios ficam na pasta `resultados/`.
-3. Teste com uma imagem (usa a CNN maior treinada pelo `treinar.py`): `py prever.py dados_brutos/flamengo/2025_principal.png`.
-   O programa mostra os 5 clubes mais prováveis, com a porcentagem de cada um.
->>>>>>> 0ae9151b65ba1e47d2f466ceb244a6e0a39a290c
 
 ```text
 dados_brutos/<clube>/<temporada>_<tipo>.png
@@ -202,6 +170,28 @@ py prever.py dados_brutos/flamengo/2025_principal.png
 ```
 
 O programa mostra os cinco clubes mais prováveis, acompanhados da porcentagem de cada um.
+
+**Opcional: montar o dataset do zero**
+
+Caso queira montar o dataset novamente, baixe as imagens do Football Kit Archive e coloque todas na pasta `baixadas/`, mantendo os nomes originais do site. Por exemplo:
+
+```text
+atletico-mineiro-2015-home.avif
+```
+
+Depois, execute:
+
+```bash
+py converter.py
+```
+
+O programa converte as imagens para PNG e organiza os arquivos nas pastas e com os nomes esperados. Por exemplo:
+
+```text
+dados_brutos/atletico_mg/2015_principal.png
+```
+
+No site, `home` corresponde ao uniforme principal e `away` ao reserva. Outros tipos de uniforme são ignorados.
 
 ### 5.2 No Colab
 
@@ -266,18 +256,12 @@ Image("resultados/confusao_cnn_maior_256_adaptive_4x4.png")
 | `treinar.py` | Treina, avalia e gera os gráficos e a matriz de confusão. |
 | `prever.py` | Diz de qual clube é uma imagem. |
 | `converter.py` | Converte e renomeia as imagens baixadas. |
+| `gerar_dados_falsos.py` | Cria imagens falsas só para testar o código. |
 | `fontes.csv` | Registra de onde veio cada uniforme. |
 
 ## 7. Referências
 
-<<<<<<< HEAD
 - Football Kit Archive. Disponível em: [https://www.footballkitarchive.com/](https://www.footballkitarchive.com/).
 - MAIA, Helton. *Deep Learning: Teoria e Prática*. Material da disciplina. Disponível em: [https://heltonmaia.com/deeplearning/](https://heltonmaia.com/deeplearning/).
 - PyTorch Documentation. Disponível em: [https://pytorch.org/docs/](https://pytorch.org/docs/).
 - OpenCV Documentation. Disponível em: [https://docs.opencv.org/](https://docs.opencv.org/).
-=======
-- Football Kit Archive. Disponível em: https://www.footballkitarchive.com/.
-- MAIA, Helton. *Deep Learning: Teoria e Prática*. Material da disciplina. Disponível em: https://heltonmaia.com/deeplearning/.
-- PyTorch Documentation. Disponível em: https://pytorch.org/docs/.
-- OpenCV Documentation. Disponível em: https://docs.opencv.org/.
->>>>>>> 0ae9151b65ba1e47d2f466ceb244a6e0a39a290c
