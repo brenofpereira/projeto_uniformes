@@ -171,28 +171,6 @@ py prever.py dados_brutos/flamengo/2025_principal.png
 
 O programa mostra os cinco clubes mais prováveis, acompanhados da porcentagem de cada um.
 
-**Opcional: montar o dataset do zero**
-
-Caso queira montar o dataset novamente, baixe as imagens do Football Kit Archive e coloque todas na pasta `baixadas/`, mantendo os nomes originais do site. Por exemplo:
-
-```text
-atletico-mineiro-2015-home.avif
-```
-
-Depois, execute:
-
-```bash
-py converter.py
-```
-
-O programa converte as imagens para PNG e organiza os arquivos nas pastas e com os nomes esperados. Por exemplo:
-
-```text
-dados_brutos/atletico_mg/2015_principal.png
-```
-
-No site, `home` corresponde ao uniforme principal e `away` ao reserva. Outros tipos de uniforme são ignorados.
-
 ### 5.2 No Colab
 
 Compacte a pasta do projeto, que já contém a pasta `dados_brutos/`, e envie o arquivo compactado para o Google Drive.
