@@ -4,9 +4,9 @@
 
 ## 1. Introdução
 
-Este projeto utiliza uma Rede Neural Convolucional (CNN) para classificar uniformes de futebol e identificar a qual dos 12 clubes brasileiros eles pertencem.
+Este projeto desenvolve uma Rede Neural Convolucional (CNN) para identificar a qual dos 12 clubes brasileiros pertence um uniforme de futebol.
 
-O objetivo é investigar como uma rede neural consegue aprender características visuais dos uniformes, como cores, padrões e elementos gráficos, a partir de imagens.
+Para isso, são utilizadas 648 imagens de uniformes principais e reservas, a partir das quais a rede aprende características visuais, como cores, padrões e elementos gráficos. O objetivo é avaliar sua capacidade de reconhecer uniformes dos clubes em diferentes temporadas.
 
 ## 2. Desenvolvimento
 
