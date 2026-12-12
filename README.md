@@ -127,7 +127,7 @@ Os experimentos também mostraram que o espelhamento horizontal não trouxe melh
 
 ## 5. Como rodar
 
-### 5.1 No VSCode
+### 5.1 No VS Code
 
 Abra a pasta do projeto no VS Code e utilize o terminal integrado. O caminho mostrado no terminal deve terminar no nome da pasta do projeto.
 
