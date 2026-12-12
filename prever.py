@@ -1,18 +1,18 @@
 import sys
 import torch
-
 from dados import CLUBES, ler_imagem
 from modelos import MODELOS
 
 caminho = sys.argv[1]
-nome = sys.argv[2] if len(sys.argv) > 2 else "cnn_maior"
 
 x = ler_imagem(caminho)
 if x is None:
     raise SystemExit("Nao consegui abrir a imagem.")
 
-modelo = MODELOS[nome]()
-modelo.load_state_dict(torch.load(f"resultados/{nome}.pt", map_location="cpu"))
+modelo = MODELOS["cnn_maior"]()
+modelo.load_state_dict(
+    torch.load("resultados/cnn_maior_256_adaptive_4x4.pt", map_location="cpu")
+)
 modelo.eval()
 
 with torch.no_grad():
