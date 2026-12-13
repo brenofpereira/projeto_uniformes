@@ -195,7 +195,7 @@ py prever.py dados_brutos/flamengo/2025_principal.png
 
 O programa mostra os cinco clubes mais prováveis, acompanhados da porcentagem de cada um.
 
-### 5.2 No Colab
+### 5.2 No Google Colab
 
 Compacte a pasta do projeto, que já contém a pasta `dados_brutos/`, e envie o arquivo compactado para o Google Drive.
 
