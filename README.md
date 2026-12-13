@@ -101,28 +101,41 @@ Nesse caso, o espelhamento não melhorou o resultado geral. Por isso, a versão 
 
 ### 3.5 Análise dos resultados
 
-O modelo apresentou resultados diferentes entre os clubes. Alguns uniformes foram identificados com maior facilidade, enquanto outros tiveram mais confusões.
 
-No teste realizado no VS Code, os resultados de revocação foram:
 
-| Clube | Revocação |
-|---|---:|
-| Flamengo | 50,0% |
-| Corinthians | 50,0% |
-| Palmeiras | 87,5% |
-| São Paulo | 100,0% |
-| Santos | 12,5% |
-| Vasco | 87,5% |
-| Fluminense | 87,5% |
-| Botafogo | 25,0% |
-| Grêmio | 75,0% |
-| Internacional | 87,5% |
-| Cruzeiro | 87,5% |
-| Atlético-MG | 50,0% |
+### 3.5 Análise dos resultados
 
-O São Paulo apresentou o melhor resultado, com 100% de revocação. Já o Santos apresentou o menor resultado, com 12,5%.
+Os resultados demonstram que o modelo apresentou desempenho semelhante nos dois ambientes de execução, com uma pequena vantagem para o treinamento realizado no VS Code, alguns uniformes foram identificados com maior facilidade, enquanto outros tiveram mais confusões.
 
-Isso mostra que a rede ainda apresenta dificuldades para distinguir alguns uniformes visualmente semelhantes.
+| Ambiente | Acurácia na validação | Acurácia no teste |
+|---|---:|---:|
+| VS Code | 76,0% | 66,7% |
+| Google Colab | 66,7% | 64,6% |
+
+A diferença na acurácia de teste foi de aproximadamente 2,1 pontos percentuais, correspondendo a dois exemplos classificados corretamente a mais no VS Code.
+
+Na análise por clube, as revocações obtidas em cada ambiente foram:
+
+| Clube | VS Code | Google Colab |
+|---|---:|---:|
+| Flamengo | 50,0% | 37,5% |
+| Corinthians | 50,0% | 37,5% |
+| Palmeiras | 87,5% | 87,5% |
+| São Paulo | 100,0% | 100,0% |
+| Santos | 12,5% | 0,0% |
+| Vasco | 87,5% | 62,5% |
+| Fluminense | 87,5% | 87,5% |
+| Botafogo | 25,0% | 25,0% |
+| Grêmio | 75,0% | 75,0% |
+| Internacional | 87,5% | 87,5% |
+| Cruzeiro | 87,5% | 87,5% |
+| Atlético-MG | 50,0% | 87,5% |
+
+O São Paulo apresentou o melhor resultado nos dois ambientes, com 100% de revocação. Já o Santos apresentou o menor desempenho, com 12,5% no VS Code e nenhum acerto no Google Colab.
+
+Também é possível observar diferenças entre os ambientes, como a melhora na classificação dos uniformes do Atlético-MG no Colab, enquanto Flamengo, Corinthians e Vasco apresentaram resultados inferiores.
+
+Esses resultados mostram que o modelo consegue reconhecer alguns uniformes com maior facilidade, mas ainda apresenta dificuldades para distinguir equipes com características visuais semelhantes.
 
 A quantidade reduzida de imagens por clube também é uma limitação do projeto.
 
