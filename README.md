@@ -1,11 +1,12 @@
 # Qual é o clube? Classificação de uniformes de 12 clubes brasileiros com CNN
+
 **Autor:** Breno Felipe Pereira da Silva
 
 ## 1. Introdução
 
-Este projeto utiliza uma Rede Neural Convolucional (CNN) para classificar uniformes de futebol e identificar a qual dos 12 clubes brasileiros eles pertencem.
+Este projeto desenvolve uma Rede Neural Convolucional (CNN) para identificar a qual dos 12 clubes brasileiros pertence um uniforme de futebol.
 
-O objetivo é investigar como uma rede neural consegue aprender características visuais dos uniformes, como cores, padrões e elementos gráficos, a partir de imagens.
+Para isso, são utilizadas 648 imagens de uniformes principais e reservas, a partir das quais a rede aprende características visuais, como cores, padrões e elementos gráficos. O objetivo é avaliar sua capacidade de reconhecer uniformes dos clubes em diferentes temporadas.
 
 ## 2. Desenvolvimento
 
@@ -100,22 +101,45 @@ Nesse caso, o espelhamento não melhorou o resultado geral. Por isso, a versão 
 
 ### 3.5 Análise dos resultados
 
-O modelo apresentou resultados diferentes entre os clubes. Alguns uniformes foram identificados com maior facilidade, enquanto outros tiveram mais confusões.
 
-No teste realizado no VS Code, os melhores resultados de revocação foram:
 
-| Clube | Revocação |
-|---|---:|
-| São Paulo | 100% |
-| Palmeiras | 87,5% |
-| Vasco | 87,5% |
-| Fluminense | 87,5% |
-| Internacional | 87,5% |
-| Cruzeiro | 87,5% |
+### 3.5 Análise dos resultados
 
-O Santos apresentou o menor resultado, com 12,5% de revocação. Isso mostra que a rede ainda apresenta dificuldades para distinguir alguns uniformes visualmente semelhantes.
+Os resultados demonstram que o modelo apresentou desempenho semelhante nos dois ambientes de execução, com uma pequena vantagem para o treinamento realizado no VS Code, alguns uniformes foram identificados com maior facilidade, enquanto outros tiveram mais confusões.
+
+| Ambiente | Acurácia na validação | Acurácia no teste |
+|---|---:|---:|
+| VS Code | 76,0% | 66,7% |
+| Google Colab | 66,7% | 64,6% |
+
+A diferença na acurácia de teste foi de aproximadamente 2,1 pontos percentuais, correspondendo a dois exemplos classificados corretamente a mais no VS Code.
+
+Na análise por clube, as revocações obtidas em cada ambiente foram:
+
+| Clube | VS Code | Google Colab |
+|---|---:|---:|
+| Flamengo | 50,0% | 37,5% |
+| Corinthians | 50,0% | 37,5% |
+| Palmeiras | 87,5% | 87,5% |
+| São Paulo | 100,0% | 100,0% |
+| Santos | 12,5% | 0,0% |
+| Vasco | 87,5% | 62,5% |
+| Fluminense | 87,5% | 87,5% |
+| Botafogo | 25,0% | 25,0% |
+| Grêmio | 75,0% | 75,0% |
+| Internacional | 87,5% | 87,5% |
+| Cruzeiro | 87,5% | 87,5% |
+| Atlético-MG | 50,0% | 87,5% |
+
+O São Paulo apresentou o melhor resultado nos dois ambientes, com 100% de revocação. Já o Santos apresentou o menor desempenho, com 12,5% no VS Code e nenhum acerto no Google Colab.
+
+Também é possível observar diferenças entre os ambientes, como a melhora na classificação dos uniformes do Atlético-MG no Colab, enquanto Flamengo, Corinthians e Vasco apresentaram resultados inferiores.
+
+Esses resultados mostram que o modelo consegue reconhecer alguns uniformes com maior facilidade, mas ainda apresenta dificuldades para distinguir equipes com características visuais semelhantes.
 
 A quantidade reduzida de imagens por clube também é uma limitação do projeto.
+
+Outra limitação é que o conjunto de teste foi consultado durante a comparação entre experimentos. Por isso, os resultados apresentados devem ser interpretados como uma avaliação do desenvolvimento realizado, e não como uma estimativa totalmente independente do desempenho do modelo.
 
 ## 4. Conclusão
 
@@ -123,11 +147,11 @@ O projeto demonstrou a aplicação de Redes Neurais Convolucionais na classifica
 
 O melhor resultado obtido foi de 66,7% de acurácia no conjunto de teste, com 64 acertos em 96 imagens. Embora o modelo tenha conseguido reconhecer alguns clubes com bons resultados, ainda apresentou dificuldades em determinadas classes.
 
-Os experimentos também mostraram que o espelhamento horizontal não trouxe melhorias para o desempenho geral. Assim, foi escolhida a arquitetura CNN maior com Adaptive Average Pooling 4×4, sem espelhamento, como versão final.
+Os experimentos também mostraram que o espelhamento horizontal não trouxe melhorias para o desempenho geral. Assim, foi escolhida a arquitetura CNN maior com Adaptive Average Pooling 4 × 4, sem espelhamento, como versão final.
 
 ## 5. Como rodar
 
-### 5.1 No VSCode
+### 5.1 No VS Code
 
 Abra a pasta do projeto no VS Code e utilize o terminal integrado. O caminho mostrado no terminal deve terminar no nome da pasta do projeto.
 
@@ -171,29 +195,7 @@ py prever.py dados_brutos/flamengo/2025_principal.png
 
 O programa mostra os cinco clubes mais prováveis, acompanhados da porcentagem de cada um.
 
-**Opcional: montar o dataset do zero**
-
-Caso queira montar o dataset novamente, baixe as imagens do Football Kit Archive e coloque todas na pasta `baixadas/`, mantendo os nomes originais do site. Por exemplo:
-
-```text
-atletico-mineiro-2015-home.avif
-```
-
-Depois, execute:
-
-```bash
-py converter.py
-```
-
-O programa converte as imagens para PNG e organiza os arquivos nas pastas e com os nomes esperados. Por exemplo:
-
-```text
-dados_brutos/atletico_mg/2015_principal.png
-```
-
-No site, `home` corresponde ao uniforme principal e `away` ao reserva. Outros tipos de uniforme são ignorados.
-
-### 5.2 No Colab
+### 5.2 No Google Colab
 
 Compacte a pasta do projeto, que já contém a pasta `dados_brutos/`, e envie o arquivo compactado para o Google Drive.
 
@@ -256,12 +258,12 @@ Image("resultados/confusao_cnn_maior_256_adaptive_4x4.png")
 | `treinar.py` | Treina, avalia e gera os gráficos e a matriz de confusão. |
 | `prever.py` | Diz de qual clube é uma imagem. |
 | `converter.py` | Converte e renomeia as imagens baixadas. |
-| `gerar_dados_falsos.py` | Cria imagens falsas só para testar o código. |
+| `requirements.txt` | Lista as bibliotecas necessárias para executar o projeto. |
 | `fontes.csv` | Registra de onde veio cada uniforme. |
 
 ## 7. Referências
 
-- Football Kit Archive. Disponível em: [https://www.footballkitarchive.com/](https://www.footballkitarchive.com/).
-- MAIA, Helton. *Deep Learning: Teoria e Prática*. Material da disciplina. Disponível em: [https://heltonmaia.com/deeplearning/](https://heltonmaia.com/deeplearning/).
-- PyTorch Documentation. Disponível em: [https://pytorch.org/docs/](https://pytorch.org/docs/).
-- OpenCV Documentation. Disponível em: [https://docs.opencv.org/](https://docs.opencv.org/).
+- Football Kit Archive. Disponível em: https://www.footballkitarchive.com/.
+- MAIA, Helton. *Deep Learning: Teoria e Prática*. Material da disciplina. Disponível em: https://heltonmaia.com/deeplearning/.
+- PyTorch Documentation. Disponível em: https://pytorch.org/docs/.
+- OpenCV Documentation. Disponível em: https://docs.opencv.org/.
